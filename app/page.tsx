@@ -56,7 +56,12 @@ export function Pricing() {
   transition: transform .2s, box-shadow .2s;
 }
 .cta-button:hover { transform: translateY(-2px); }`}
-];
+ ,{id:7,title:"Glossy Glass Card",category:"Cards",language:"Dart / Flutter",description:"A custom-painted glassmorphism card with ambient glow, bevelled rim and three colour themes.",tags:["flutter","glassmorphism","custom-painter"],theme:"cyan",code:`// Full source: components/flutter/glossy_card.dart
+import 'package:flutter/material.dart';
+import 'dart:ui' as ui;
+// GlossyCard, GlossTheme, GlossScope, GlossThemeTween and squirclePath
+// are implemented in the downloadable source file.
+`}];
 const categories=["All","Dashboard","Cards","Forms","Navigation","Buttons"];
 export default function Home(){
  const [query,setQuery]=useState("");const [category,setCategory]=useState("All");const [active,setActive]=useState<ComponentItem|null>(null);const [menu,setMenu]=useState(false);const [notice,setNotice]=useState("");
