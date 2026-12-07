@@ -78,3 +78,17 @@ footer{color:#7b8190}
 /* Native Apple-style typography across the whole library */
 html,body,button,input,textarea,select{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif}
 h1,h2,h3,h4,h5,h6,.brand,.section-head h2,.card-body h3,.admin-header h1,.admin-panel h1,.admin-panel h2,.modal-head h2,.bottom-cta h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;font-weight:700}
+
+
+/* Final typography override: native SF on Apple devices, Roboto fallback on Android */
+html,body,body *:not(code):not(pre):not(svg):not(path){
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Roboto,"Helvetica Neue",Arial,sans-serif !important;
+}
+h1,h2,h3,h4,h5,h6,
+.hero h1,.section-head h2,.card-body h3,
+.admin-header h1,.admin-panel h1,.admin-panel h2,
+.modal-head h2,.bottom-cta h2,.brand{
+  font-weight:700 !important;
+  letter-spacing:-0.035em;
+}
+.hero h1{font-weight:800 !important;letter-spacing:-0.055em}
