@@ -63,7 +63,7 @@ export default function Home(){
  const [query,setQuery]=useState("");const [category,setCategory]=useState("All");const [active,setActive]=useState<ComponentItem|null>(null);const [menu,setMenu]=useState(false);const [notice,setNotice]=useState("");const [remoteItems,setRemoteItems]=useState<ComponentItem[]>([]);
  useEffect(()=>{const db=getSupabase();if(!db)return;db.from("components").select("*").eq("is_published",true).order("created_at",{ascending:false}).then(({data})=>{if(data)setRemoteItems((data as VaultComponent[]).map(x=>({id:x.id,title:x.title,category:x.category,language:x.language,description:x.description,tags:x.tags||[],code:x.source_code,theme:"violet",thumbnailUrl:x.thumbnail_url})))})},[]);
  const items=[...remoteItems,...demoItems];
- const filtered=useMemo(()=>items.filter(x=>(category==="All"||x.category===category)&&[x.title,x.description,x.category,...x.tags].join(" ").toLowerCase().includes(query.toLowerCase())),[query,category]);
+ const filtered=items.filter(x=>(category==="All"||x.category===category)&&[x.title,x.description,x.category,...x.tags].join(" ").toLowerCase().includes(query.toLowerCase()));
  async function copy(code:string){try{await navigator.clipboard.writeText(code);setNotice("Code copied to clipboard");setTimeout(()=>setNotice(""),2200)}catch{setNotice("Clipboard unavailable in this browser")}}
  function download(item:ComponentItem){const blob=new Blob([item.code],{type:"text/plain"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=item.title.toLowerCase().replace(/[^a-z0-9]+/g,"-")+".txt";a.click();URL.revokeObjectURL(url)}
  return <main className="shell">
