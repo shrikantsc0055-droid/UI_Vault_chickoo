@@ -111,3 +111,20 @@ h1,h2,h3,h4,h5,h6,
   letter-spacing:-0.045em;
 }
 .hero h1{font-weight:800 !important;letter-spacing:-0.055em}
+
+
+/* UI Vault requested typography: Arial Black for strong headings */
+html,body,button,input,textarea,select,
+.brand,.nav a,.hero p,.search input,.chip,.card-body p,
+.card-meta,.card-bottom,.admin-shell,.admin-form label,
+.admin-form input,.admin-form textarea,.modal,.bottom-cta p{
+  font-family:Arial,Helvetica,sans-serif !important;
+}
+h1,h2,h3,h4,h5,h6,
+.hero h1,.section-head h2,.card-body h3,
+.admin-header h1,.admin-panel h1,.admin-panel h2,
+.modal-head h2,.bottom-cta h2,.brand{
+  font-family:"Arial Black",Arial,Helvetica,sans-serif !important;
+  font-weight:900 !important;
+  letter-spacing:-0.035em;
+}
